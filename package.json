@@ -3,13 +3,13 @@
   "main": "build/main.js",
   "type": "module",
   "scripts": {
+    "build": "npx tsc --build",
     "clean": "rm -rf ./build",
     "dev": "npx tsc --watch",
-    "build": "npx tsc --build",
     "start": "node --enable-source-maps build/main.js"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
-    "typescript": "^6.0.2"
+    "prettier": "^3.8.1"
   }
 }
