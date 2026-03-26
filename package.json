@@ -1,0 +1,13 @@
+{
+  "name": "sbp",
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf ./build",
+    "dev": "",
+    "build": "",
+    "start": ""
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}
