@@ -21,7 +21,6 @@ export default defineResource({
   }),
   handler: async (req, res) => {
     const { page_no, page_size } = req.query
-    console.log({ page_no, page_size })
 
     const [count, properties] = await Promise.all([
       propertyRepo.count(),

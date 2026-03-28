@@ -5,14 +5,15 @@ import type {
   PropertyFindManyArgs,
   PropertyFindUniqueOrThrowArgs,
   PropertyGetPayload,
+  PropertyWhereInput,
 } from '../prisma/generated/models.ts'
 import { prisma } from '../prisma/index.ts'
 
 class PropertyRepository {
   private context = prisma.property
 
-  async count() {
-    return await this.context.count()
+  async count(where: PropertyWhereInput = {}) {
+    return await this.context.count({ where })
   }
 
   async create<I extends PropertyDefaultArgs>(
@@ -36,10 +37,15 @@ class PropertyRepository {
     return (await this.context.findUniqueOrThrow(args)) as PropertyGetPayload<I>
   }
 
-  async paginate(opts: { pageNo: number; pageSize: number }) {
-    const { pageNo, pageSize } = opts
+  async paginate(opts: {
+    pageNo: number
+    pageSize: number
+    where?: PropertyWhereInput
+  }) {
+    const { pageNo, pageSize, where = {} } = opts
     const skip = (pageNo - 1) * pageSize
     const args: PropertyFindManyArgs = {
+      where,
       skip,
       take: pageSize,
       orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],

@@ -18,6 +18,10 @@ export const prismaErrorHandler =
         case 'P2025':
           if (e.meta && 'model' in e.meta) {
             switch (e.meta['model']) {
+              case 'FavouritedProperty':
+                throw new HTTPNotFoundError(Message.FAVOURITES.NOT_FOUND)
+              case 'Property':
+                throw new HTTPNotFoundError(Message.PROPERTY.NOT_FOUND)
               case 'Session':
                 throw new HTTPNotFoundError(Message.SESSION.NOT_FOUND)
               case 'User':
