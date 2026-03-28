@@ -16,6 +16,7 @@ model User {
   id String @id @default(cuid(2))
 
   favourites FavouritedProperty[]
+  sessions   Session[]
 
   name     String
   email    String @unique
@@ -52,4 +53,20 @@ model FavouritedProperty {
   createdAt DateTime @default(now())
 
   @@unique([userId, propertyId])
+}
+
+model Session {
+  id String @id @default(cuid(2))
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  refreshTokenId String @unique
+
+  ip   String?
+  name String?
+
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  updatedAt DateTime @updatedAt
 }
