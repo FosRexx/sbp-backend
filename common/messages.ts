@@ -1,0 +1,76 @@
+import type { DeepValues } from './types/deep-values.ts'
+
+export const Message = {
+  /* HTTP Response */
+  /* Successful */
+  SUCCESS: 'SUCCESS', // 200
+  CREATED: 'CREATED', // 201
+  ACCEPTED: 'ACCEPTED', // 202
+  NO_CONTENT: 'NO_CONTENT', // 204
+  /* Client Error */
+  BAD_REQUEST: 'BAD_REQUEST', // 400
+  UNAUTHORIZED: 'UNAUTHORIZED', // 401
+  FORBIDDEN: 'FORBIDDEN', // 403
+  NOT_FOUND: 'NOT_FOUND', // 404
+  CONTENT_TOO_LARGE: 'CONTENT_TOO_LARGE',
+  UNPROCESSABLE_CONTENT: 'UNPROCESSABLE_CONTENT', // 422
+  /* Server Error */
+  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR', // 500
+
+  EXPIRED: {
+    OTP: 'OTP_EXPIRED',
+    TOKEN: 'TOKEN_EXPIRED',
+  },
+
+  INVALID: {},
+
+  // Cannot name this NOT_FOUND because it would casue collision
+  MISSING: {
+    AUTH_HEADER: 'AUTH_HEADER_NOT_FOND',
+    AUTH_TOKEN: 'AUTH_TOKEN_NOT_FOUND',
+    FILE: 'FILE_NOT_FOUND',
+    SESSION: 'SESSION_NOT_FOUND',
+  },
+
+  NOT_A: {
+    ARRAY: 'NOT_AN_ARRAY',
+    BOOLEAN: 'NOT_A_BOOLEAN',
+    NUMBER: 'NOT_A_NUMBER',
+    OBJECT: 'NOT_AN_OBJECT',
+    PHONE_NUMBER: 'NOT_A_PHONE_NUMBER',
+    STRING: 'NOT_A_STRING',
+    URL: 'NOT_A_URL',
+  },
+
+  REQUIRED: {
+    ADDRESS: {
+      CITY: 'CITY_ADDRESS_REQUIRED',
+      POSTAL_CODE: 'POSTAL_CODE_REQUIRED',
+      STREET: 'STREET_ADDRESS_REQUIRED',
+    },
+    CONTENT_LENGTH: 'CONTENT_LENGTH_REQUIRED',
+    CONTENT_TYPE: 'CONTENT_TYPE_REQUIRED',
+    DATE_OF_BIRTH: 'DATE_OF_BIRTH_REQUIRED',
+    EMAIL: 'EMAIL_REQUIRED',
+    FILE_CATEGORY: 'FILE_CATEGORY_REQUIRED',
+    FILENAME: 'FILENAME_REQUIRED',
+    GENDER: 'GENDER_REQUIRED',
+    ID: 'ID_REQUIRED',
+    NAME: 'NAME_REQUIRED',
+    OTP: 'OTP_REQUIRED',
+    PASSWORD: 'PASSWORD_REQUIRED',
+    PHONE_NUMBER: 'PHONE_NUMBER_REQUIRED',
+    REFRESH_TOKEN: 'REFRESH_TOKEN_REQUIRED',
+    ROLES: 'ROLES_REQUIRED',
+  },
+
+  /* Misc Response */
+  AUTH_TYPE_NOT_SUPPORTED: 'AUTH_TYPE_NOT_SUPPORTED',
+  JWT_ERROR: 'JWT_ERROR',
+} as const
+
+export type Message =
+  | DeepValues<typeof Message>
+  | DeepValues<typeof Message, 1>
+  | DeepValues<typeof Message, 2>
+  | DeepValues<typeof Message, 3>

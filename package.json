@@ -2,14 +2,33 @@
   "name": "sbp",
   "main": "build/main.js",
   "type": "module",
+  "imports": {
+    "#common": "./build/common/index.js",
+    "#middlewares": "./build/middlewares/index.js",
+    "#models": "./build/models/index.js",
+    "#resources": "./build/resources/index.js",
+    "#server": "./build/server/index.js"
+  },
   "scripts": {
     "build": "npx tsc --build",
     "clean": "rm -rf ./build",
-    "dev": "npx tsc --watch",
-    "start": "node --enable-source-maps build/main.js"
+    "dev": "npx tsx --env-file=.env --watch src/main.ts",
+    "start": "node --enable-source-maps --env-file=.env build/src/main.js"
   },
   "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^25.5.0",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.3.6"
   }
 }

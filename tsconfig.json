@@ -1,4 +1,14 @@
 {
+  "include": [
+    "common",
+    "database",
+    "middlewares",
+    "models",
+    "resources",
+    "server",
+    "src"
+  ],
+  "exclude": ["node_modules", "build"],
   "compilerOptions": {
     // Type Checking
     "allowUnreachableCode": false,
@@ -17,6 +27,14 @@
     "allowArbitraryExtensions": false,
     "allowImportingTsExtensions": true,
     "module": "nodenext",
+    "paths": {
+      "#common": ["./common/index.ts"],
+      "#database": ["./database/index.ts"],
+      "#middlewares": ["./middlewares/index.ts"],
+      "#models": ["./models/index.ts"],
+      "#resources": ["./resources/index.ts"],
+      "#server": ["./server/index.ts"]
+    },
     "noUncheckedSideEffectImports": true,
     "resolveJsonModule": true,
     "rewriteRelativeImportExtensions": true,
