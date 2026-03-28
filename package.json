@@ -12,9 +12,12 @@
   "scripts": {
     "build": "npx tsc --build",
     "clean": "rm -rf ./build",
-    "dev": "npx tsx --env-file=.env --watch src/main.ts --include './resources/**/*.ts' ",
+    "db:setup": "npm run prisma:migrate:dev && npm run prisma:seed",
+    "dev": "npx tsx --env-file=.env --watch src/main.ts --include './resources/**/*.ts'",
     "prisma:gen": "npx prisma generate",
+    "prisma:migrate:deploy": "npx prisma migrate deploy",
     "prisma:migrate:dev": "npx prisma migrate dev",
+    "prisma:seed": "tsx --env-file=.env database/seed.ts",
     "start": "node --enable-source-maps --env-file=.env build/src/main.js"
   },
   "dependencies": {
@@ -30,6 +33,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
