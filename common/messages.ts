@@ -17,6 +17,10 @@ export const Message = {
   /* Server Error */
   INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR', // 500
 
+  SESSION: {
+    NOT_FOUND: 'SESSION_NOT_FOUND',
+  },
+
   USER: {
     NOT_FOUND: 'USER_NOT_FOUND',
   },

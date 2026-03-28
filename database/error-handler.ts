@@ -18,6 +18,8 @@ export const prismaErrorHandler =
         case 'P2025':
           if (e.meta && 'model' in e.meta) {
             switch (e.meta['model']) {
+              case 'Session':
+                throw new HTTPNotFoundError(Message.SESSION.NOT_FOUND)
               case 'User':
                 throw new HTTPNotFoundError(Message.USER.NOT_FOUND)
               default:

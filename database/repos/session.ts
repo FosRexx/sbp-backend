@@ -4,6 +4,8 @@ import type {
   SessionDefaultArgs,
   SessionFindUniqueOrThrowArgs,
   SessionGetPayload,
+  SessionUpdateArgs,
+  SessionUpdateInput,
 } from '../prisma/generated/models.ts'
 import { prisma } from '../prisma/index.ts'
 
@@ -38,6 +40,20 @@ class SessionRepository {
     }
 
     return (await this.context.findUniqueOrThrow(args)) as SessionGetPayload<I>
+  }
+
+  async updateByRTID<I extends SessionDefaultArgs>(
+    refreshTokenId: string,
+    data: SessionUpdateInput,
+    input?: I,
+  ) {
+    const args: SessionUpdateArgs = {
+      where: { refreshTokenId },
+      data,
+      ...(input && { ...input }),
+    }
+
+    return (await this.context.update(args)) as SessionGetPayload<I>
   }
 }
 
