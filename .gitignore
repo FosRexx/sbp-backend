@@ -2,3 +2,4 @@ node_modules
 bun.lock
 build
 .env
+database/prisma/generated
