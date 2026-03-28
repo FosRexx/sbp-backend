@@ -26,6 +26,8 @@ const resources: ResourceConfig[] = modules
   .flat()
 
 export default function registerRoutes(router: Router) {
+  console.log() // Spacing
+  console.log('### Routes ###')
   resources.forEach((resource) => {
     const middlewares: Handler[] = []
 
@@ -35,9 +37,7 @@ export default function registerRoutes(router: Router) {
 
     router[resource.method](resource.path, ...middlewares, resource.handler)
 
-    console.log() // Spacing
-    console.log('### Routes ###')
     console.log(`[${resource.method.toUpperCase()}] ${resource.path}`)
-    console.log() // Spacing
   })
+  console.log() // Spacing
 }
