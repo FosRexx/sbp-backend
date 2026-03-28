@@ -67,6 +67,7 @@ export const Message = {
   /* Misc Response */
   AUTH_TYPE_NOT_SUPPORTED: 'AUTH_TYPE_NOT_SUPPORTED',
   JWT_ERROR: 'JWT_ERROR',
+  WRONG_CRED: 'WRONG_CRED',
 } as const
 
 export type Message =
