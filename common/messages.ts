@@ -17,12 +17,18 @@ export const Message = {
   /* Server Error */
   INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR', // 500
 
+  USER: {
+    NOT_FOUND: 'USER_NOT_FOUND',
+  },
+
   EXPIRED: {
     OTP: 'OTP_EXPIRED',
     TOKEN: 'TOKEN_EXPIRED',
   },
 
-  INVALID: {},
+  INVALID: {
+    CUID: 'INVALID_CUID',
+  },
 
   // Cannot name this NOT_FOUND because it would casue collision
   MISSING: {

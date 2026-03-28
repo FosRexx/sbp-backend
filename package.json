@@ -12,7 +12,7 @@
   "scripts": {
     "build": "npx tsc --build",
     "clean": "rm -rf ./build",
-    "dev": "npx tsx --env-file=.env --watch src/main.ts",
+    "dev": "npx tsx --env-file=.env --watch src/main.ts --include './resources/**/*.ts' ",
     "prisma:gen": "npx prisma generate",
     "prisma:migrate:dev": "npx prisma migrate dev",
     "start": "node --enable-source-maps --env-file=.env build/src/main.js"

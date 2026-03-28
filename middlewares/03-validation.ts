@@ -15,7 +15,7 @@ export const validate =
     } catch (error) {
       switch (true) {
         case error instanceof ZodError:
-          throw new HTTPBadRequestError(error.message)
+          throw new HTTPBadRequestError(error.issues[0]?.message)
         default:
           throw error
       }

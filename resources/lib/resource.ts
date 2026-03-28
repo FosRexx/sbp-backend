@@ -9,7 +9,12 @@ export interface ResourceConfig<
   schema?: T
   auth?: boolean
   handler: (
-    req: Request<any, any, z.infer<T>['body'], z.infer<T>['query']>,
+    req: Request<
+      z.infer<T>['params'],
+      any,
+      z.infer<T>['body'],
+      z.infer<T>['query']
+    >,
     res: Response,
   ) => Promise<void> | void
 }
