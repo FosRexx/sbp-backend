@@ -7,10 +7,13 @@ import type { ResourceConfig } from './lib/resource.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+const isTS = import.meta.url.endsWith('.ts')
+const extension = isTS ? 'ts' : 'js'
+
 const files = await new Promise<string[]>((resolve, reject) =>
   glob(
-    '**/*.ts',
-    { cwd: __dirname, exclude: ['index.ts', 'lib/**'] },
+    `**/*.${extension}`,
+    { cwd: __dirname, exclude: [`index.${extension}`, 'lib/**'] },
     (err, matches) => {
       if (err) reject(err)
       else resolve(matches)

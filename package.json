@@ -4,6 +4,7 @@
   "type": "module",
   "imports": {
     "#common": "./build/common/index.js",
+    "#database": "./build/database/index.js",
     "#middlewares": "./build/middlewares/index.js",
     "#models": "./build/models/index.js",
     "#resources": "./build/resources/index.js",
