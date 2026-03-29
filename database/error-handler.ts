@@ -1,8 +1,4 @@
-import {
-  HTTPNotFoundError,
-  HTTPUnprocessableContentError,
-  Message,
-} from '#common'
+import { HTTPConflictError, HTTPNotFoundError, Message } from '#common'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client'
 
 interface CustomMessage {
@@ -34,7 +30,7 @@ export const prismaErrorHandler =
             throw new HTTPNotFoundError(message.NOT_FOUND)
           }
         case 'P2002':
-          throw new HTTPUnprocessableContentError(message.ALREADY_EXISTS)
+          throw new HTTPConflictError(message.ALREADY_EXISTS)
       }
     }
     throw e

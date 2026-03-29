@@ -48,6 +48,14 @@ export class HTTPNotFoundError extends HTTPClientError {
   }
 }
 
+export class HTTPConflictError extends HTTPClientError {
+  override readonly statusCode = HTTPStatus.CONFLICT
+
+  constructor(message: string | object = Message.CONFLICT) {
+    super(message)
+  }
+}
+
 export class HTTPContentTooLargeError extends HTTPClientError {
   override readonly statusCode = HTTPStatus.CONTENT_TOO_LARGE
 
