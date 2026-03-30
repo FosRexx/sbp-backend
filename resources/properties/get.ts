@@ -27,18 +27,25 @@ export default defineResource({
       propertyRepo.paginate({
         pageNo: page_no,
         pageSize: page_size,
+        currentUserId: req.user.sub,
       }),
     ])
+
+    const items = properties.map((property) => {
+      const { favouritedBy, ...rest } = property
+      const isFav = favouritedBy.length > 0
+      return { ...rest, isFav }
+    })
 
     const totalPages = Math.ceil(count / page_size)
     const hasNextPage = page_no < totalPages
     const hasPrevPage = page_no > 1 && page_no <= totalPages + 1
 
-    res.success<PaginationRes<typeof properties>>({
+    res.success<PaginationRes<typeof items>>({
       count: count,
       hasNextPage,
       hasPrevPage,
-      items: properties,
+      items,
       pageNo: page_no,
       pageSize: page_size,
       totalPages,

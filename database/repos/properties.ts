@@ -2,7 +2,6 @@ import type {
   PropertyCreateArgs,
   PropertyCreateInput,
   PropertyDefaultArgs,
-  PropertyFindManyArgs,
   PropertyFindUniqueOrThrowArgs,
   PropertyGetPayload,
   PropertyWhereInput,
@@ -41,17 +40,22 @@ class PropertyRepository {
     pageNo: number
     pageSize: number
     where?: PropertyWhereInput
+    currentUserId?: string
   }) {
-    const { pageNo, pageSize, where = {} } = opts
+    const { pageNo, pageSize, where = {}, currentUserId } = opts
     const skip = (pageNo - 1) * pageSize
-    const args: PropertyFindManyArgs = {
+
+    return await this.context.findMany({
       where,
       skip,
       take: pageSize,
       orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
-    }
-
-    return await this.context.findMany(args)
+      include: {
+        favouritedBy: currentUserId
+          ? { where: { userId: currentUserId } }
+          : false,
+      },
+    })
   }
 }
 
